@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   
+   <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body{
+            margin: 0;
+            padding-top: 60px;
+            background-color: #f8f9fc;
+        }
+        
+        .navbar{
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #4e73df;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-container{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand{
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i{
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .navbar-menu{
+            display: flex;
+            list-style: none;
+        }
+        
+        .navbar-item{
+            margin-left: 20px;
+        }
+        
+        .navbar-link{
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-link i{
+            margin-right: 8px;
+        }
+        
+        .navbar-link:hover{
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar-link.active{
+            color: white;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .navbar-end{
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-end a{
+            text-decoration: none;
+        }
+        
+        .btn-logout{
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-logout i{
+            margin-right: 8px;
+        }
+        
+        .btn-logout:hover{
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 768px){
+            .navbar-container {
+                flex-direction: column;
+            }
+            
+            .navbar-menu{
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .navbar-item{
+                margin: 5px;
+            }
+            
+            .navbar-end{
+                margin-top: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="navbar-container">
+            <a href="home.php" class="navbar-brand">
+                <i class="fas fa-store"></i> Vendor Portal
+            </a>
+            
+            <ul class="navbar-menu">
+                <li class="navbar-item">
+                    <a href="home.php" class="navbar-link">
+                        <i class="fas fa-plus-circle"></i> Add Product
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="view.php" class="navbar-link">
+                        <i class="fas fa-list"></i> View Products
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="view_orders.php" class="navbar-link">
+                        <i class="fas fa-shopping-cart"></i> View Orders
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="reviews.php" class="navbar-link">
+                        <i class="fas fa-star"></i> Reviews
+                    </a>
+                </li>
+                <li class="navbar-item">
+                    <a href="manage_returns.php" class="navbar-link">
+                        <i class="fas fa-undo-alt"></i> Returns & Replacements
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="navbar-end">
+                <a href="../shared/logout.php">
+                    <button class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </a>
+            </div>
+        </div>
+
+    </nav>
+    
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function(){
+            const currentPage = window.location.pathname.split('/').pop();
+            const links = document.querySelectorAll('.navbar-link');
+            
+            links.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage)
+                {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+    </script>
+    
+</body>
+</html>
